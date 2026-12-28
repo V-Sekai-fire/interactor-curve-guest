@@ -8,7 +8,7 @@ A viewer gets a remote body's state only when it is sent. This guest gives each 
 
 ## What is here
 
-- `curve.sgd`: control points of position, velocity and tick for each part, and the Hermite segment at a view time. When points run out a part coasts and then stands; a late point bends the path and never moves the part.
+- `guest/curve.sgd`: control points of position, velocity and tick for each part, and the Hermite segment at a view time. When points run out a part coasts and then stands; a late point bends the path and never moves the part.
 - `tests/curve_gate.gd`: the error against the `T^4 / 384` bound at 6, 8 and 16 ticks, and the largest move in a tick after one, two and three lost sends.
 - `docs/curve.md`: the calls, the bound, what was measured and the controls.
 
