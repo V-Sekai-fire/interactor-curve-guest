@@ -18,7 +18,7 @@ func _end(line: String, code: int) -> void:
 
 
 func _build(control: String) -> Object:
-	var src: String = FileAccess.get_file_as_string("res://curve.sgd")
+	var src: String = FileAccess.get_file_as_string("res://guest/curve.sgd")
 	if control != "":
 		if src.count(PLANTS[control][0]) != 1:
 			return null
