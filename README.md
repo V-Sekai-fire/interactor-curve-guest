@@ -2,11 +2,19 @@
 
 Curve playback between sends: a viewer draws each remote part on a cubic curve through judged control points, behind the present.
 
+## What it is for
+
+A viewer gets a remote body's state only when it is sent. This guest gives each part a position at any view time between two sends.
+
 ## What is here
 
 - `curve.sgd`: control points of position, velocity and tick for each part, and the Hermite segment at a view time. When points run out a part coasts and then stands; a late point bends the path and never moves the part.
 - `tests/curve_gate.gd`: the error against the `T^4 / 384` bound at 6, 8 and 16 ticks, and the largest move in a tick after one, two and three lost sends.
 - `docs/curve.md`: the calls, the bound, what was measured and the controls.
+
+## Build and run
+
+There is nothing to build ahead: the sandbox compiles the script when it loads it. Run the gate with a double-precision editor that has the sandbox built in:
 
     godot --headless --path . -s tests/curve_gate.gd [-- --control=snap|novel]
 
@@ -32,6 +40,10 @@ Guests are SafeGDScript and gates are GDScript run on a double-precision editor 
 built in. A gate prints a `RESULT:` line and has controls that must fail. Comments are at most 3%
 of a file's lines, which `tools/comment_density.exs` of `interactor-presence-gates` checks, and
 the explanation is in the documentation.
+
+## Status
+
+The gates are run by hand. The hosted check covers file hygiene only.
 
 ## Licence
 
